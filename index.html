@@ -1,0 +1,230 @@
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Hindi na siya minor</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: #e6f2e6;
+    color: #1f3d1f;
+    text-align: center;
+}
+
+/* Password Screen */
+#passwordScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#passwordScreen h2 {
+    margin-bottom: 10px;
+}
+
+#passwordScreen p {
+    max-width: 300px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+    background: #2e7d32;
+    color: white;
+    border: none;
+}
+
+/* Envelope */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: #a5d6a7;
+    position: relative;
+    cursor: pointer;
+    border: 2px solid #2e7d32;
+    transition: transform 0.5s;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope-text {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Letters */
+.letters {
+    display: none;
+    padding: 20px;
+}
+
+.letter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.letter {
+    padding: 20px;
+    background: #c8e6c9;
+    border: 1px solid #2e7d32;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.letter:hover {
+    transform: translateY(-5px);
+}
+
+/* Letter Page with Animation */
+.page {
+    display: none;
+    padding: 40px;
+    animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back {
+    margin-top: 20px;
+    cursor: pointer;
+    color: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="passwordScreen">
+    <h2>🎂 Happy na Birthday mo pa 🎂</h2>
+    <p>
+        Before you open this, I am here to
+remind you that all these piece were
+made not just from how it you made
+me feel but also from how far do I
+know what you feel. Each piece do
+have the meaning i want you to
+receive but the other meanings that I
+cannnot visualise is up to you.<br><br>
+         Please enter the password.
+    </p>
+    <input type="password" id="passwordInput" placeholder="Enter password">
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="error" style="color:red; display:none;">Wrong password</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" style="display:none;">
+
+<!-- ENVELOPE -->
+<div class="container" id="home">
+    <div class="envelope" onclick="openEnvelope()">
+        <div class="envelope-text">🎁 Open Your Gift</div>
+    </div>
+</div>
+
+<!-- LETTER GRID -->
+<div class="letters" id="letters">
+    <h2>My 18 Letters</h2>
+    <div class="letter-grid">
+        <script>
+            for(let i=1;i<=18;i++){
+                document.write(`<div class='letter' onclick='openLetter(${i})'>Letter ${i}</div>`);
+            }
+        </script>
+    </div>
+</div>
+
+<!-- LETTER PAGES -->
+<div class='page' id='page1'>
+    <h2>Letter 1</h2>
+    <p>Euphoria flowing in my veins,
+state of happiness I'm in
+like a soldier bound to chains,
+my heart is where you reign</p>
+    <div class='back' onclick='goBack()'>← Back</div>
+</div>
+
+<div class='page' id='page2'>
+    <h2>Letter 2</h2>
+    <p>Radiance of your light
+outshines the moon at night,
+even not that of sunlight
+still, keep up the fight</p>
+    <div class='back' onclick='goBack()'>← Back</div>
+</div>
+
+<div class='page' id='page3'>
+    <h2>Letter 3</h2>
+    <p>Lost in reverie
+in those unforgettable memories,
+heart shattered to debris,
+this is no fantasy</p>
+    <div class='back' onclick='goBack()'>← Back</div>
+</div>
+</script>
+
+</div>
+
+<script>
+function checkPassword(){
+    const correct = "CeaZar";
+    const input = document.getElementById('passwordInput').value;
+
+    if(input === correct){
+        document.getElementById('passwordScreen').style.display='none';
+        document.getElementById('mainContent').style.display='block';
+    } else {
+        document.getElementById('error').style.display='block';
+    }
+}
+
+function openEnvelope(){
+    document.getElementById('home').style.display='none';
+    document.getElementById('letters').style.display='block';
+}
+
+function openLetter(num){
+    document.getElementById('letters').style.display='none';
+    document.getElementById('page'+num).style.display='block';
+}
+
+function goBack(){
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById('letters').style.display='block';
+}
+</script>
+
+</body>
+</html>
